@@ -416,3 +416,15 @@
 
   window.Fernwick = { toast: toast, addItem: addItem, readCart: readCart };
 })();
+// Yandex Metrica click goals
+document.addEventListener('click', function (event) {
+  if (typeof ym !== 'function') return;
+
+  if (event.target.closest('[data-add]')) {
+    ym(114933154, 'reachGoal', 'add_to_cart');
+  }
+
+  if (event.target.closest('[data-toast^="Checkout"]')) {
+    ym(114933154, 'reachGoal', 'checkout');
+  }
+});
